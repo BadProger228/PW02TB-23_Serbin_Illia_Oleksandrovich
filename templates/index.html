@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fuel Calculator</title>
+</head>
+
+<body>
+
+<h2>Waste Fuel Calculator</h2>
+
+<form action="/calculate" method="POST">
+
+<label>Coal</label>
+<input type="number" step="any" name="coal">
+
+<label>Oil</label>
+<input type="number" step="any" name="oil">
+
+<label>Gas</label>
+<input type="number" step="any" name="gas">
+
+<button type="submit">Calculate</button>
+
+</form>
+
+{{if .}}
+
+<h3>Results</h3>
+
+<p>Emission coal: {{printf "%.2f" .EmissionCoal}} g/GJ</p>
+<p>Gross coal: {{printf "%.2f" .GrossCoal}} t</p>
+
+<p>Emission oil: {{printf "%.2f" .EmissionOil}} g/GJ</p>
+<p>Gross oil: {{printf "%.2f" .GrossOil}} t</p>
+
+<p>Emission gas: {{printf "%.2f" .EmissionGas}} g/GJ</p>
+<p>Gross gas: {{printf "%.2f" .GrossGas}} t</p>
+
+{{end}}
+
+</body>
+</html>
